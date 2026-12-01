@@ -1,0 +1,1476 @@
+{
+  "tool": "sparsedelta",
+  "tool_version": "1.0.0",
+  "generated_utc": "2026-12-01T19:40:59Z",
+  "workdir": "/tmp/sparsedelta-demo",
+  "filesystem": {
+    "source": "auto-selected sparse-capable directory",
+    "sparse_capable": true,
+    "probe_reason": "SEEK_DATA/SEEK_HOLE reports real holes"
+  },
+  "scenarios": {
+    "A_mismatched_base": {
+      "title": "失配基底必须被拒绝，差异包只认生成时基底",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "create 退出码 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "错误基底(different_content) 被拒绝且不落任何输出",
+          "ok": true,
+          "detail": {
+            "returncode": 3,
+            "stderr_tail": "错误: 基底镜像与差异包生成时绑定的基底版本不一致，拒绝应用差异包\n{\n  \"base_path\": \"/tmp/sparsedelta-demo/A-mismatched-base/base-v2-different-content.img\",\n  \"pinned_fingerprint\": \"aa402a77ff655f4576ed84e4da937f034bdf661d6eee10c8323d4f40bbd9c30d\",\n  \"mismatches\": {\n    \"content_sha256\": {\n      \"pinned\": \"fc2e803ac8d1ca45d4758c412dd1897b9d1c7ec7c8117663f6eaaa144662e4a3\",\n      \"actual\": \"8a6f6acec4d532bd4a1c24f83339f41fac3cf924c96f18922cd703d65ac00c84\"\n    }\n  }\n}\n",
+            "details": {
+              "base_path": "/tmp/sparsedelta-demo/A-mismatched-base/base-v2-different-content.img",
+              "pinned_fingerprint": "aa402a77ff655f4576ed84e4da937f034bdf661d6eee10c8323d4f40bbd9c30d",
+              "mismatches": {
+                "content_sha256": {
+                  "pinned": "fc2e803ac8d1ca45d4758c412dd1897b9d1c7ec7c8117663f6eaaa144662e4a3",
+                  "actual": "8a6f6acec4d532bd4a1c24f83339f41fac3cf924c96f18922cd703d65ac00c84"
+                }
+              }
+            },
+            "output_exists": false
+          }
+        },
+        {
+          "name": "错误基底(different_length) 被拒绝且不落任何输出",
+          "ok": true,
+          "detail": {
+            "returncode": 3,
+            "stderr_tail": "错误: 基底镜像与差异包生成时绑定的基底版本不一致，拒绝应用差异包\n{\n  \"base_path\": \"/tmp/sparsedelta-demo/A-mismatched-base/base-v2-different-length.img\",\n  \"pinned_fingerprint\": \"aa402a77ff655f4576ed84e4da937f034bdf661d6eee10c8323d4f40bbd9c30d\",\n  \"mismatches\": {\n    \"length\": {\n      \"pinned\": 1048576,\n      \"actual\": 2097152\n    },\n    \"content_sha256\": {\n      \"pinned\": \"fc2e803ac8d1ca45d4758c412dd1897b9d1c7ec7c8117663f6eaaa144662e4a3\",\n      \"actual\": \"bbee89a990d6ffd9bd9a5c1290809bb6e0d7f629f73fca9316620d8ec333d720\"\n    }\n  }\n}\n",
+            "details": {
+              "base_path": "/tmp/sparsedelta-demo/A-mismatched-base/base-v2-different-length.img",
+              "pinned_fingerprint": "aa402a77ff655f4576ed84e4da937f034bdf661d6eee10c8323d4f40bbd9c30d",
+              "mismatches": {
+                "length": {
+                  "pinned": 1048576,
+                  "actual": 2097152
+                },
+                "content_sha256": {
+                  "pinned": "fc2e803ac8d1ca45d4758c412dd1897b9d1c7ec7c8117663f6eaaa144662e4a3",
+                  "actual": "bbee89a990d6ffd9bd9a5c1290809bb6e0d7f629f73fca9316620d8ec333d720"
+                }
+              }
+            },
+            "output_exists": false
+          }
+        },
+        {
+          "name": "正确基底对照应用成功",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "正确基底恢复后 verify 通过",
+          "ok": true,
+          "detail": "\"exists\": true,\n    \"length\": {\n      \"ok\": true,\n      \"expected\": 1048576,\n      \"actual\": 1048576\n    },\n    \"content_sha256\": {\n      \"ok\": true,\n      \"expected\": \"5307b9c6e0d8cfda507003c9b4be0968433716d12419adab526a69219e004eb6\",\n      \"actual\": \"5307b9c6e0d8cfda507003c9b4be0968433716d12419adab526a69219e004eb6\"\n    },\n    \"holes\": {\n      \"ok\": true,\n      \"expected\": [\n        [\n          524288,\n          655360\n        ]\n      ],\n      \"actual\": [\n        [\n          524288,\n          655360\n        ]\n      ]\n    }\n  },\n  \"mismatches\": [],\n  \"observed\": {\n    \"data_extents\": [\n      [\n        0,\n        524288\n      ],\n      [\n        655360,\n        1048576\n      ]\n    ],\n    \"holes\": [\n      [\n        524288,\n        655360\n      ]\n    ],\n    \"allocated_512_sectors\": 1792\n  }\n}\n"
+        }
+      ],
+      "evidence": {
+        "pinned_base": {
+          "path": "/tmp/sparsedelta-demo/A-mismatched-base/base-a.img",
+          "fingerprint": "aa402a77ff655f4576ed84e4da937f034bdf661d6eee10c8323d4f40bbd9c30d",
+          "length": 1048576,
+          "content_sha256": "fc2e803ac8d1ca45d4758c412dd1897b9d1c7ec7c8117663f6eaaa144662e4a3",
+          "holes": []
+        },
+        "wrong_base_cases": [
+          {
+            "case": "different_content",
+            "base": "/tmp/sparsedelta-demo/A-mismatched-base/base-v2-different-content.img",
+            "cli_returncode": 3,
+            "blocked_before_output": true,
+            "mismatch_details": {
+              "content_sha256": {
+                "pinned": "fc2e803ac8d1ca45d4758c412dd1897b9d1c7ec7c8117663f6eaaa144662e4a3",
+                "actual": "8a6f6acec4d532bd4a1c24f83339f41fac3cf924c96f18922cd703d65ac00c84"
+              }
+            }
+          },
+          {
+            "case": "different_length",
+            "base": "/tmp/sparsedelta-demo/A-mismatched-base/base-v2-different-length.img",
+            "cli_returncode": 3,
+            "blocked_before_output": true,
+            "mismatch_details": {
+              "length": {
+                "pinned": 1048576,
+                "actual": 2097152
+              },
+              "content_sha256": {
+                "pinned": "fc2e803ac8d1ca45d4758c412dd1897b9d1c7ec7c8117663f6eaaa144662e4a3",
+                "actual": "bbee89a990d6ffd9bd9a5c1290809bb6e0d7f629f73fca9316620d8ec333d720"
+              }
+            }
+          }
+        ],
+        "control_verify": {
+          "returncode": 0,
+          "report": {
+            "ok": true,
+            "image": "/tmp/sparsedelta-demo/A-mismatched-base/restored-with-correct-base.img",
+            "checks": {
+              "exists": true,
+              "length": {
+                "ok": true,
+                "expected": 1048576,
+                "actual": 1048576
+              },
+              "content_sha256": {
+                "ok": true,
+                "expected": "5307b9c6e0d8cfda507003c9b4be0968433716d12419adab526a69219e004eb6",
+                "actual": "5307b9c6e0d8cfda507003c9b4be0968433716d12419adab526a69219e004eb6"
+              },
+              "holes": {
+                "ok": true,
+                "expected": [
+                  [
+                    524288,
+                    655360
+                  ]
+                ],
+                "actual": [
+                  [
+                    524288,
+                    655360
+                  ]
+                ]
+              }
+            },
+            "mismatches": [],
+            "observed": {
+              "data_extents": [
+                [
+                  0,
+                  524288
+                ],
+                [
+                  655360,
+                  1048576
+                ]
+              ],
+              "holes": [
+                [
+                  524288,
+                  655360
+                ]
+              ],
+              "allocated_512_sectors": 1792
+            }
+          }
+        }
+      }
+    },
+    "B_power_loss_recovery": {
+      "title": "数据落盘后断电：断点续恢复 + 累计字节记账",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "规划记账总量闭合到镜像长度",
+          "ok": true,
+          "detail": {
+            "segment_copy": {
+              "bytes": 589824,
+              "operations": 3
+            },
+            "block_reuse": {
+              "bytes": 3211264,
+              "operations": 5
+            },
+            "hole": {
+              "bytes": 393216,
+              "operations": 2
+            }
+          }
+        },
+        {
+          "name": "data-window: 故障注入进程被 SIGKILL（rc=-9）",
+          "ok": true,
+          "detail": {
+            "returncode": -9,
+            "stderr": ""
+          }
+        },
+        {
+          "name": "data-window: 断电点前日志恰好提交 op [0, 1]",
+          "ok": true,
+          "detail": {
+            "completed": [
+              0,
+              1
+            ],
+            "expected": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "name": "data-window: status 报告未拉取区间数量正确",
+          "ok": true,
+          "detail": {
+            "pending_count": 8
+          }
+        },
+        {
+          "name": "data-window: 续恢复退出码 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "data-window: 整段复制读/写字节与规划一致",
+          "ok": true,
+          "detail": {
+            "actual": {
+              "label_zh": "整段复制",
+              "read_bytes": 589824,
+              "write_bytes": 589824,
+              "operations": 3
+            },
+            "planned": {
+              "bytes": 589824,
+              "operations": 3
+            }
+          }
+        },
+        {
+          "name": "data-window: 块复用读/写字节与规划一致",
+          "ok": true,
+          "detail": {
+            "actual": {
+              "label_zh": "块复用",
+              "read_bytes": 3211264,
+              "write_bytes": 3211264,
+              "operations": 5
+            },
+            "planned": {
+              "bytes": 3211264,
+              "operations": 5
+            }
+          }
+        },
+        {
+          "name": "data-window: 断点回读校验字节数正确",
+          "ok": true,
+          "detail": {
+            "actual": {
+              "read_bytes": 196608,
+              "write_bytes": 0,
+              "operations": 0
+            },
+            "expected": 196608
+          }
+        },
+        {
+          "name": "data-window: verify 内容与布局全部通过",
+          "ok": true,
+          "detail": "75e27d604cf63f89a\",\n      \"actual\": \"4e08f4530c4dbffbc1bc1a0d0843f322077dd12a5438f8775e27d604cf63f89a\"\n    },\n    \"holes\": {\n      \"ok\": true,\n      \"expected\": [\n        [\n          262144,\n          393216\n        ],\n        [\n          1048576,\n          1310720\n        ]\n      ],\n      \"actual\": [\n        [\n          262144,\n          393216\n        ],\n        [\n          1048576,\n          1310720\n        ]\n      ]\n    }\n  },\n  \"mismatches\": [],\n  \"observed\": {\n    \"data_extents\": [\n      [\n        0,\n        262144\n      ],\n      [\n        393216,\n        1048576\n      ],\n      [\n        1310720,\n        4194304\n      ]\n    ],\n    \"holes\": [\n      [\n        262144,\n        393216\n      ],\n      [\n        1048576,\n        1310720\n      ]\n    ],\n    \"allocated_512_sectors\": 7424\n  }\n}\n"
+        },
+        {
+          "name": "data-window: 与目标镜像逐字节+布局一致",
+          "ok": true,
+          "detail": {
+            "same_content": true,
+            "same_layout": true,
+            "a_holes": [
+              [
+                262144,
+                393216
+              ],
+              [
+                1048576,
+                1310720
+              ]
+            ],
+            "b_holes": [
+              [
+                262144,
+                393216
+              ],
+              [
+                1048576,
+                1310720
+              ]
+            ]
+          }
+        },
+        {
+          "name": "data-window: 恢复后空洞分布 == 目标",
+          "ok": true,
+          "detail": {
+            "observed": [
+              [
+                262144,
+                393216
+              ],
+              [
+                1048576,
+                1310720
+              ]
+            ],
+            "expected": [
+              [
+                262144,
+                393216
+              ],
+              [
+                1048576,
+                1310720
+              ]
+            ]
+          }
+        },
+        {
+          "name": "data-window: 成功提交后日志已清理",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "journal-commit: 故障注入进程被 SIGKILL（rc=-9）",
+          "ok": true,
+          "detail": {
+            "returncode": -9,
+            "stderr": ""
+          }
+        },
+        {
+          "name": "journal-commit: 断电点前日志恰好提交 op [0, 1, 2, 3, 4]",
+          "ok": true,
+          "detail": {
+            "completed": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "expected": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "name": "journal-commit: status 报告未拉取区间数量正确",
+          "ok": true,
+          "detail": {
+            "pending_count": 5
+          }
+        },
+        {
+          "name": "journal-commit: 续恢复退出码 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "journal-commit: 整段复制读/写字节与规划一致",
+          "ok": true,
+          "detail": {
+            "actual": {
+              "label_zh": "整段复制",
+              "read_bytes": 589824,
+              "write_bytes": 589824,
+              "operations": 3
+            },
+            "planned": {
+              "bytes": 589824,
+              "operations": 3
+            }
+          }
+        },
+        {
+          "name": "journal-commit: 块复用读/写字节与规划一致",
+          "ok": true,
+          "detail": {
+            "actual": {
+              "label_zh": "块复用",
+              "read_bytes": 3211264,
+              "write_bytes": 3211264,
+              "operations": 5
+            },
+            "planned": {
+              "bytes": 3211264,
+              "operations": 5
+            }
+          }
+        },
+        {
+          "name": "journal-commit: 断点回读校验字节数正确",
+          "ok": true,
+          "detail": {
+            "actual": {
+              "read_bytes": 786432,
+              "write_bytes": 0,
+              "operations": 0
+            },
+            "expected": 786432
+          }
+        },
+        {
+          "name": "journal-commit: verify 内容与布局全部通过",
+          "ok": true,
+          "detail": "75e27d604cf63f89a\",\n      \"actual\": \"4e08f4530c4dbffbc1bc1a0d0843f322077dd12a5438f8775e27d604cf63f89a\"\n    },\n    \"holes\": {\n      \"ok\": true,\n      \"expected\": [\n        [\n          262144,\n          393216\n        ],\n        [\n          1048576,\n          1310720\n        ]\n      ],\n      \"actual\": [\n        [\n          262144,\n          393216\n        ],\n        [\n          1048576,\n          1310720\n        ]\n      ]\n    }\n  },\n  \"mismatches\": [],\n  \"observed\": {\n    \"data_extents\": [\n      [\n        0,\n        262144\n      ],\n      [\n        393216,\n        1048576\n      ],\n      [\n        1310720,\n        4194304\n      ]\n    ],\n    \"holes\": [\n      [\n        262144,\n        393216\n      ],\n      [\n        1048576,\n        1310720\n      ]\n    ],\n    \"allocated_512_sectors\": 7424\n  }\n}\n"
+        },
+        {
+          "name": "journal-commit: 与目标镜像逐字节+布局一致",
+          "ok": true,
+          "detail": {
+            "same_content": true,
+            "same_layout": true,
+            "a_holes": [
+              [
+                262144,
+                393216
+              ],
+              [
+                1048576,
+                1310720
+              ]
+            ],
+            "b_holes": [
+              [
+                262144,
+                393216
+              ],
+              [
+                1048576,
+                1310720
+              ]
+            ]
+          }
+        },
+        {
+          "name": "journal-commit: 恢复后空洞分布 == 目标",
+          "ok": true,
+          "detail": {
+            "observed": [
+              [
+                262144,
+                393216
+              ],
+              [
+                1048576,
+                1310720
+              ]
+            ],
+            "expected": [
+              [
+                262144,
+                393216
+              ],
+              [
+                1048576,
+                1310720
+              ]
+            ]
+          }
+        },
+        {
+          "name": "journal-commit: 成功提交后日志已清理",
+          "ok": true,
+          "detail": null
+        }
+      ],
+      "evidence": {
+        "planned_accounting": {
+          "segment_copy": {
+            "bytes": 589824,
+            "operations": 3
+          },
+          "block_reuse": {
+            "bytes": 3211264,
+            "operations": 5
+          },
+          "hole": {
+            "bytes": 393216,
+            "operations": 2
+          }
+        },
+        "crash_runs": [
+          {
+            "crash_spec": "after-data:2",
+            "crash_returncode": -9,
+            "journal_completed_before_crash": [
+              0,
+              1
+            ],
+            "pending_ops_after_crash": [
+              {
+                "id": 2,
+                "kind": "reuse",
+                "off": 196608,
+                "length": 65536
+              },
+              {
+                "id": 3,
+                "kind": "hole",
+                "off": 262144,
+                "length": 131072
+              },
+              {
+                "id": 4,
+                "kind": "reuse",
+                "off": 393216,
+                "length": 393216
+              },
+              {
+                "id": 5,
+                "kind": "copy",
+                "off": 786432,
+                "length": 262144
+              },
+              {
+                "id": 6,
+                "kind": "hole",
+                "off": 1048576,
+                "length": 262144
+              },
+              {
+                "id": 7,
+                "kind": "reuse",
+                "off": 1310720,
+                "length": 786432
+              },
+              {
+                "id": 8,
+                "kind": "copy",
+                "off": 2097152,
+                "length": 262144
+              },
+              {
+                "id": 9,
+                "kind": "reuse",
+                "off": 2359296,
+                "length": 1835008
+              }
+            ],
+            "staging_exists_after_crash": true,
+            "resume_returncode": 0,
+            "stats": {
+              "tool": "sparsedelta",
+              "command": "apply",
+              "ok": true,
+              "generated_utc": "2026-12-01T19:41:01Z",
+              "resumed": true,
+              "already_complete": false,
+              "delta": {
+                "path": "/tmp/sparsedelta-demo/B-power-loss/delta-b.sdp",
+                "sha256": "d06d56037ea2fdcbef412b0680ce8ffee2c8ed5c4e0b9c70416a7db1374d86b8",
+                "format": "sparsedelta/1"
+              },
+              "base": {
+                "path": "/tmp/sparsedelta-demo/B-power-loss/base-b.img",
+                "fingerprint": "22ee4fef3f1040be0d01c9c6a23eaeb9ecc850dc39a8a94d8638183b9053d32e",
+                "length": 4194304,
+                "content_sha256": "c16b71455b444e024e94e33748b5f3b57f6e2f8f8aeeb70f0d837e646015a603",
+                "holes": [
+                  [
+                    262144,
+                    393216
+                  ],
+                  [
+                    1048576,
+                    1310720
+                  ]
+                ],
+                "allocated_512_sectors": 7424
+              },
+              "output": {
+                "path": "/tmp/sparsedelta-demo/B-power-loss/restored-b-data-window.img",
+                "length": 4194304,
+                "content_sha256": "4e08f4530c4dbffbc1bc1a0d0843f322077dd12a5438f8775e27d604cf63f89a",
+                "holes": [
+                  [
+                    262144,
+                    393216
+                  ],
+                  [
+                    1048576,
+                    1310720
+                  ]
+                ],
+                "data_extents": [
+                  [
+                    0,
+                    262144
+                  ],
+                  [
+                    393216,
+                    1048576
+                  ],
+                  [
+                    1310720,
+                    4194304
+                  ]
+                ],
+                "observed_holes": [
+                  [
+                    262144,
+                    393216
+                  ],
+                  [
+                    1048576,
+                    1310720
+                  ]
+                ],
+                "observed_data_extents": [
+                  [
+                    0,
+                    262144
+                  ],
+                  [
+                    393216,
+                    1048576
+                  ],
+                  [
+                    1310720,
+                    4194304
+                  ]
+                ],
+                "allocated_512_sectors": 7424
+              },
+              "journal_path": "/tmp/sparsedelta-demo/B-power-loss/restored-b-data-window.img.journal.json",
+              "io_accounting": {
+                "segment_copy": {
+                  "label_zh": "整段复制",
+                  "read_bytes": 589824,
+                  "write_bytes": 589824,
+                  "operations": 3
+                },
+                "block_reuse": {
+                  "label_zh": "块复用",
+                  "read_bytes": 3211264,
+                  "write_bytes": 3211264,
+                  "operations": 5
+                }
+              },
+              "io": {
+                "categories": {
+                  "base_fingerprint": {
+                    "read_bytes": 4194304,
+                    "write_bytes": 0,
+                    "operations": 0
+                  },
+                  "block_reuse": {
+                    "read_bytes": 3211264,
+                    "write_bytes": 3211264,
+                    "operations": 5
+                  },
+                  "segment_copy": {
+                    "read_bytes": 589824,
+                    "write_bytes": 589824,
+                    "operations": 3
+                  },
+                  "resume_verify": {
+                    "read_bytes": 196608,
+                    "write_bytes": 0,
+                    "operations": 0
+                  },
+                  "hole_ops": {
+                    "read_bytes": 0,
+                    "write_bytes": 0,
+                    "operations": 2
+                  },
+                  "final_verify": {
+                    "read_bytes": 4194304,
+                    "write_bytes": 0,
+                    "operations": 0
+                  }
+                },
+                "io_accounting": {
+                  "segment_copy": {
+                    "label_zh": "整段复制",
+                    "read_bytes": 589824,
+                    "write_bytes": 589824,
+                    "operations": 3
+                  },
+                  "block_reuse": {
+                    "label_zh": "块复用",
+                    "read_bytes": 3211264,
+                    "write_bytes": 3211264,
+                    "operations": 5
+                  }
+                },
+                "totals": {
+                  "read_bytes": 12386304,
+                  "write_bytes": 3801088,
+                  "operations": 10
+                }
+              }
+            },
+            "verify_report": {
+              "ok": true,
+              "image": "/tmp/sparsedelta-demo/B-power-loss/restored-b-data-window.img",
+              "checks": {
+                "exists": true,
+                "length": {
+                  "ok": true,
+                  "expected": 4194304,
+                  "actual": 4194304
+                },
+                "content_sha256": {
+                  "ok": true,
+                  "expected": "4e08f4530c4dbffbc1bc1a0d0843f322077dd12a5438f8775e27d604cf63f89a",
+                  "actual": "4e08f4530c4dbffbc1bc1a0d0843f322077dd12a5438f8775e27d604cf63f89a"
+                },
+                "holes": {
+                  "ok": true,
+                  "expected": [
+                    [
+                      262144,
+                      393216
+                    ],
+                    [
+                      1048576,
+                      1310720
+                    ]
+                  ],
+                  "actual": [
+                    [
+                      262144,
+                      393216
+                    ],
+                    [
+                      1048576,
+                      1310720
+                    ]
+                  ]
+                }
+              },
+              "mismatches": [],
+              "observed": {
+                "data_extents": [
+                  [
+                    0,
+                    262144
+                  ],
+                  [
+                    393216,
+                    1048576
+                  ],
+                  [
+                    1310720,
+                    4194304
+                  ]
+                ],
+                "holes": [
+                  [
+                    262144,
+                    393216
+                  ],
+                  [
+                    1048576,
+                    1310720
+                  ]
+                ],
+                "allocated_512_sectors": 7424
+              }
+            },
+            "compare": {
+              "same_content": true,
+              "same_layout": true
+            },
+            "restored_layout": {
+              "holes": [
+                [
+                  262144,
+                  393216
+                ],
+                [
+                  1048576,
+                  1310720
+                ]
+              ],
+              "data_extents": [
+                [
+                  0,
+                  262144
+                ],
+                [
+                  393216,
+                  1048576
+                ],
+                [
+                  1310720,
+                  4194304
+                ]
+              ],
+              "allocated_512_sectors": 7424
+            },
+            "journal_removed_after_commit": true
+          },
+          {
+            "crash_spec": "after-journal:4",
+            "crash_returncode": -9,
+            "journal_completed_before_crash": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "pending_ops_after_crash": [
+              {
+                "id": 5,
+                "kind": "copy",
+                "off": 786432,
+                "length": 262144
+              },
+              {
+                "id": 6,
+                "kind": "hole",
+                "off": 1048576,
+                "length": 262144
+              },
+              {
+                "id": 7,
+                "kind": "reuse",
+                "off": 1310720,
+                "length": 786432
+              },
+              {
+                "id": 8,
+                "kind": "copy",
+                "off": 2097152,
+                "length": 262144
+              },
+              {
+                "id": 9,
+                "kind": "reuse",
+                "off": 2359296,
+                "length": 1835008
+              }
+            ],
+            "staging_exists_after_crash": true,
+            "resume_returncode": 0,
+            "stats": {
+              "tool": "sparsedelta",
+              "command": "apply",
+              "ok": true,
+              "generated_utc": "2026-12-01T19:41:01Z",
+              "resumed": true,
+              "already_complete": false,
+              "delta": {
+                "path": "/tmp/sparsedelta-demo/B-power-loss/delta-b.sdp",
+                "sha256": "d06d56037ea2fdcbef412b0680ce8ffee2c8ed5c4e0b9c70416a7db1374d86b8",
+                "format": "sparsedelta/1"
+              },
+              "base": {
+                "path": "/tmp/sparsedelta-demo/B-power-loss/base-b.img",
+                "fingerprint": "22ee4fef3f1040be0d01c9c6a23eaeb9ecc850dc39a8a94d8638183b9053d32e",
+                "length": 4194304,
+                "content_sha256": "c16b71455b444e024e94e33748b5f3b57f6e2f8f8aeeb70f0d837e646015a603",
+                "holes": [
+                  [
+                    262144,
+                    393216
+                  ],
+                  [
+                    1048576,
+                    1310720
+                  ]
+                ],
+                "allocated_512_sectors": 7424
+              },
+              "output": {
+                "path": "/tmp/sparsedelta-demo/B-power-loss/restored-b-journal-commit.img",
+                "length": 4194304,
+                "content_sha256": "4e08f4530c4dbffbc1bc1a0d0843f322077dd12a5438f8775e27d604cf63f89a",
+                "holes": [
+                  [
+                    262144,
+                    393216
+                  ],
+                  [
+                    1048576,
+                    1310720
+                  ]
+                ],
+                "data_extents": [
+                  [
+                    0,
+                    262144
+                  ],
+                  [
+                    393216,
+                    1048576
+                  ],
+                  [
+                    1310720,
+                    4194304
+                  ]
+                ],
+                "observed_holes": [
+                  [
+                    262144,
+                    393216
+                  ],
+                  [
+                    1048576,
+                    1310720
+                  ]
+                ],
+                "observed_data_extents": [
+                  [
+                    0,
+                    262144
+                  ],
+                  [
+                    393216,
+                    1048576
+                  ],
+                  [
+                    1310720,
+                    4194304
+                  ]
+                ],
+                "allocated_512_sectors": 7424
+              },
+              "journal_path": "/tmp/sparsedelta-demo/B-power-loss/restored-b-journal-commit.img.journal.json",
+              "io_accounting": {
+                "segment_copy": {
+                  "label_zh": "整段复制",
+                  "read_bytes": 589824,
+                  "write_bytes": 589824,
+                  "operations": 3
+                },
+                "block_reuse": {
+                  "label_zh": "块复用",
+                  "read_bytes": 3211264,
+                  "write_bytes": 3211264,
+                  "operations": 5
+                }
+              },
+              "io": {
+                "categories": {
+                  "base_fingerprint": {
+                    "read_bytes": 4194304,
+                    "write_bytes": 0,
+                    "operations": 0
+                  },
+                  "block_reuse": {
+                    "read_bytes": 3211264,
+                    "write_bytes": 3211264,
+                    "operations": 5
+                  },
+                  "segment_copy": {
+                    "read_bytes": 589824,
+                    "write_bytes": 589824,
+                    "operations": 3
+                  },
+                  "hole_ops": {
+                    "read_bytes": 0,
+                    "write_bytes": 0,
+                    "operations": 2
+                  },
+                  "resume_verify": {
+                    "read_bytes": 786432,
+                    "write_bytes": 0,
+                    "operations": 0
+                  },
+                  "final_verify": {
+                    "read_bytes": 4194304,
+                    "write_bytes": 0,
+                    "operations": 0
+                  }
+                },
+                "io_accounting": {
+                  "segment_copy": {
+                    "label_zh": "整段复制",
+                    "read_bytes": 589824,
+                    "write_bytes": 589824,
+                    "operations": 3
+                  },
+                  "block_reuse": {
+                    "label_zh": "块复用",
+                    "read_bytes": 3211264,
+                    "write_bytes": 3211264,
+                    "operations": 5
+                  }
+                },
+                "totals": {
+                  "read_bytes": 12976128,
+                  "write_bytes": 3801088,
+                  "operations": 10
+                }
+              }
+            },
+            "verify_report": {
+              "ok": true,
+              "image": "/tmp/sparsedelta-demo/B-power-loss/restored-b-journal-commit.img",
+              "checks": {
+                "exists": true,
+                "length": {
+                  "ok": true,
+                  "expected": 4194304,
+                  "actual": 4194304
+                },
+                "content_sha256": {
+                  "ok": true,
+                  "expected": "4e08f4530c4dbffbc1bc1a0d0843f322077dd12a5438f8775e27d604cf63f89a",
+                  "actual": "4e08f4530c4dbffbc1bc1a0d0843f322077dd12a5438f8775e27d604cf63f89a"
+                },
+                "holes": {
+                  "ok": true,
+                  "expected": [
+                    [
+                      262144,
+                      393216
+                    ],
+                    [
+                      1048576,
+                      1310720
+                    ]
+                  ],
+                  "actual": [
+                    [
+                      262144,
+                      393216
+                    ],
+                    [
+                      1048576,
+                      1310720
+                    ]
+                  ]
+                }
+              },
+              "mismatches": [],
+              "observed": {
+                "data_extents": [
+                  [
+                    0,
+                    262144
+                  ],
+                  [
+                    393216,
+                    1048576
+                  ],
+                  [
+                    1310720,
+                    4194304
+                  ]
+                ],
+                "holes": [
+                  [
+                    262144,
+                    393216
+                  ],
+                  [
+                    1048576,
+                    1310720
+                  ]
+                ],
+                "allocated_512_sectors": 7424
+              }
+            },
+            "compare": {
+              "same_content": true,
+              "same_layout": true
+            },
+            "restored_layout": {
+              "holes": [
+                [
+                  262144,
+                  393216
+                ],
+                [
+                  1048576,
+                  1310720
+                ]
+              ],
+              "data_extents": [
+                [
+                  0,
+                  262144
+                ],
+                [
+                  393216,
+                  1048576
+                ],
+                [
+                  1310720,
+                  4194304
+                ]
+              ],
+              "allocated_512_sectors": 7424
+            },
+            "journal_removed_after_commit": true
+          }
+        ]
+      }
+    },
+    "C_middle_zero_overwrite": {
+      "title": "中段显式写零必须还原为已分配数据块，不能当成空洞",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "create 退出码 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "零覆盖段以 copy 载荷入包且载荷全为零、散列匹配",
+          "ok": true,
+          "detail": {
+            "op": {
+              "id": 3,
+              "kind": "copy",
+              "off": 786432,
+              "length": 262144,
+              "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "payload_rel_off": 0
+            },
+            "payload_sha": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "expected_zero_sha": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+            "payload_len": 262144
+          }
+        },
+        {
+          "name": "清单中唯一 hole 操作对应真实空洞区间",
+          "ok": true,
+          "detail": [
+            {
+              "id": 1,
+              "kind": "hole",
+              "off": 131072,
+              "length": 131072,
+              "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+            }
+          ]
+        },
+        {
+          "name": "零覆盖区间没有被错误标记为 hole",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "目标镜像：零覆盖区位于 data extent（显式零已分配）",
+          "ok": true,
+          "detail": [
+            [
+              0,
+              131072
+            ],
+            [
+              262144,
+              2097152
+            ]
+          ]
+        },
+        {
+          "name": "目标镜像：另一中段是真正空洞",
+          "ok": true,
+          "detail": [
+            [
+              131072,
+              262144
+            ]
+          ]
+        },
+        {
+          "name": "场景 C apply 退出码 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "场景 C 记账：整段复制 256KiB（零载荷）",
+          "ok": true,
+          "detail": {
+            "label_zh": "整段复制",
+            "read_bytes": 262144,
+            "write_bytes": 262144,
+            "operations": 1
+          }
+        },
+        {
+          "name": "场景 C 记账：块复用 1664KiB",
+          "ok": true,
+          "detail": {
+            "label_zh": "块复用",
+            "read_bytes": 1703936,
+            "write_bytes": 1703936,
+            "operations": 3
+          }
+        },
+        {
+          "name": "恢复镜像：零覆盖区仍为已分配 data extent",
+          "ok": true,
+          "detail": [
+            [
+              0,
+              131072
+            ],
+            [
+              262144,
+              2097152
+            ]
+          ]
+        },
+        {
+          "name": "恢复镜像：真实空洞保持为 hole",
+          "ok": true,
+          "detail": [
+            [
+              131072,
+              262144
+            ]
+          ]
+        },
+        {
+          "name": "恢复镜像与目标内容+布局完全一致",
+          "ok": true,
+          "detail": {
+            "same_content": true,
+            "same_layout": true,
+            "restored_holes": [
+              [
+                131072,
+                262144
+              ]
+            ],
+            "target_holes": [
+              [
+                131072,
+                262144
+              ]
+            ]
+          }
+        },
+        {
+          "name": "verify 对场景 C 恢复结果判定通过",
+          "ok": true,
+          "detail": "\"exists\": true,\n    \"length\": {\n      \"ok\": true,\n      \"expected\": 2097152,\n      \"actual\": 2097152\n    },\n    \"content_sha256\": {\n      \"ok\": true,\n      \"expected\": \"153733de7346f35dd88caf657d680a6c28226f9fd8c342836b3d8b49e0ecd3ab\",\n      \"actual\": \"153733de7346f35dd88caf657d680a6c28226f9fd8c342836b3d8b49e0ecd3ab\"\n    },\n    \"holes\": {\n      \"ok\": true,\n      \"expected\": [\n        [\n          131072,\n          262144\n        ]\n      ],\n      \"actual\": [\n        [\n          131072,\n          262144\n        ]\n      ]\n    }\n  },\n  \"mismatches\": [],\n  \"observed\": {\n    \"data_extents\": [\n      [\n        0,\n        131072\n      ],\n      [\n        262144,\n        2097152\n      ]\n    ],\n    \"holes\": [\n      [\n        131072,\n        262144\n      ]\n    ],\n    \"allocated_512_sectors\": 3840\n  }\n}\n"
+        },
+        {
+          "name": "对照夹具可构造（对零段打洞成功）",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "name": "朴素“零即空洞”恢复被 verify 以布局不一致抓出",
+          "ok": true,
+          "detail": {
+            "returncode": 5,
+            "mismatch_fields": [
+              "holes"
+            ],
+            "content_sha_still_matches": true,
+            "report": {
+              "ok": false,
+              "image": "/tmp/sparsedelta-demo/C-middle-zero/naive-zero-treated-as-hole.img",
+              "checks": {
+                "exists": true,
+                "length": {
+                  "ok": true,
+                  "expected": 2097152,
+                  "actual": 2097152
+                },
+                "content_sha256": {
+                  "ok": true,
+                  "expected": "153733de7346f35dd88caf657d680a6c28226f9fd8c342836b3d8b49e0ecd3ab",
+                  "actual": "153733de7346f35dd88caf657d680a6c28226f9fd8c342836b3d8b49e0ecd3ab"
+                },
+                "holes": {
+                  "ok": false,
+                  "expected": [
+                    [
+                      131072,
+                      262144
+                    ]
+                  ],
+                  "actual": [
+                    [
+                      786432,
+                      1048576
+                    ]
+                  ]
+                }
+              },
+              "mismatches": [
+                {
+                  "field": "holes",
+                  "expected": [
+                    [
+                      131072,
+                      262144
+                    ]
+                  ],
+                  "actual": [
+                    [
+                      786432,
+                      1048576
+                    ]
+                  ]
+                }
+              ],
+              "observed": {
+                "data_extents": [
+                  [
+                    0,
+                    786432
+                  ],
+                  [
+                    1048576,
+                    2097152
+                  ]
+                ],
+                "holes": [
+                  [
+                    786432,
+                    1048576
+                  ]
+                ],
+                "allocated_512_sectors": 3584
+              }
+            }
+          }
+        }
+      ],
+      "evidence": {
+        "planned_accounting": {
+          "segment_copy": {
+            "bytes": 262144,
+            "operations": 1
+          },
+          "block_reuse": {
+            "bytes": 1703936,
+            "operations": 3
+          },
+          "hole": {
+            "bytes": 131072,
+            "operations": 1
+          }
+        },
+        "zero_range": {
+          "start": 786432,
+          "end": 1048576,
+          "length": 262144
+        },
+        "hole_range": {
+          "start": 131072,
+          "end": 262144
+        },
+        "restored_stats_accounting": {
+          "segment_copy": {
+            "label_zh": "整段复制",
+            "read_bytes": 262144,
+            "write_bytes": 262144,
+            "operations": 1
+          },
+          "block_reuse": {
+            "label_zh": "块复用",
+            "read_bytes": 1703936,
+            "write_bytes": 1703936,
+            "operations": 3
+          }
+        },
+        "restored_layout": {
+          "holes": [
+            [
+              131072,
+              262144
+            ]
+          ],
+          "data_extents": [
+            [
+              0,
+              131072
+            ],
+            [
+              262144,
+              2097152
+            ]
+          ],
+          "allocated_512_sectors": 3840
+        },
+        "target_layout": {
+          "holes": [
+            [
+              131072,
+              262144
+            ]
+          ],
+          "data_extents": [
+            [
+              0,
+              131072
+            ],
+            [
+              262144,
+              2097152
+            ]
+          ],
+          "allocated_512_sectors": 3840
+        },
+        "naive_control": {
+          "image": "/tmp/sparsedelta-demo/C-middle-zero/naive-zero-treated-as-hole.img",
+          "verify_returncode": 5,
+          "mismatch_fields": [
+            "holes"
+          ],
+          "content_sha_unchanged_but_layout_wrong": true
+        }
+      }
+    }
+  },
+  "all_passed": true,
+  "elapsed_seconds": 2.69,
+  "byte_accounting_evidence": [
+    {
+      "scenario": "B",
+      "run": "after-data:2",
+      "segment_copy": {
+        "label_zh": "整段复制",
+        "read_bytes": 589824,
+        "write_bytes": 589824,
+        "operations": 3
+      },
+      "block_reuse": {
+        "label_zh": "块复用",
+        "read_bytes": 3211264,
+        "write_bytes": 3211264,
+        "operations": 5
+      }
+    },
+    {
+      "scenario": "B",
+      "run": "after-journal:4",
+      "segment_copy": {
+        "label_zh": "整段复制",
+        "read_bytes": 589824,
+        "write_bytes": 589824,
+        "operations": 3
+      },
+      "block_reuse": {
+        "label_zh": "块复用",
+        "read_bytes": 3211264,
+        "write_bytes": 3211264,
+        "operations": 5
+      }
+    },
+    {
+      "scenario": "C",
+      "run": "clean-apply",
+      "segment_copy": {
+        "label_zh": "整段复制",
+        "read_bytes": 262144,
+        "write_bytes": 262144,
+        "operations": 1
+      },
+      "block_reuse": {
+        "label_zh": "块复用",
+        "read_bytes": 1703936,
+        "write_bytes": 1703936,
+        "operations": 3
+      }
+    }
+  ]
+}

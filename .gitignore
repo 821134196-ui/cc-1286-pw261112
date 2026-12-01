@@ -32,3 +32,11 @@ test-results/
 *.sqlite3-shm
 *.sqlite3-journal
 !*.traineddata.gz
+
+# sparsedelta 运行时产物（证据报告 verification-report.json 保留入库）
+.sparse-delta-demo/
+sparse-delta-demo/
+*.part
+*.journal.json
+*.journal.json.tmp
+*.sdp.tmp
